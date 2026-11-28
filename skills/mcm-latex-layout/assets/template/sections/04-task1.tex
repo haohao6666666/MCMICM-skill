@@ -1,0 +1,53 @@
+\section{Task 1: \TBD{Model Name for Task 1}}
+\TBD{Opening paragraph (3-4 sentences): what Task 1 asks, why a naive approach fails, what we do instead.}
+
+\subsection{Model Construction}
+\TBD{Introduce the idea in words first, then the equation, then define every symbol right after it.}
+\begin{equation}
+  \hat{\bm{\theta}} = \argmin_{\bm{\theta}} \ \sum_{i=1}^{n} \bigl(y_i - f(\mathbf{x}_i;\bm{\theta})\bigr)^2 + \lambda \|\bm{\theta}\|_2^2,
+  \label{eq:task1}
+\end{equation}
+where $y_i$ is \TBD{...}, $f(\cdot;\bm{\theta})$ is \TBD{...}, and $\lambda>0$ balances \TBD{...}.
+
+\subsection{Model Solution}
+\begin{algorithm}[htbp]
+  \caption{\TBD{Solver name}}\label{alg:task1}
+  \begin{algorithmic}[1]
+    \Require data $\{(\mathbf{x}_i, y_i)\}_{i=1}^{n}$, step size $\eta$, tolerance $\varepsilon$
+    \Repeat
+      \State compute the gradient $\mathbf{g}$ of the objective in \cref{eq:task1}
+      \State $\bm{\theta} \gets \bm{\theta} - \eta\,\mathbf{g}$
+    \Until{$\|\mathbf{g}\| < \varepsilon$}
+    \State \Return $\bm{\theta}$
+  \end{algorithmic}
+\end{algorithm}
+
+\subsection{Results}
+\Cref{fig:task1_fit} compares \TBD{...}. \TBD{What the reader should see: trend, size of the gap, where it fails, why.}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{fig_example_fit}
+  \caption{\TBD{Takeaway sentence, e.g. ``The predicted curve tracks the observed signal within the 90\% band except near the stage switch at 420 s.''}}
+  \label{fig:task1_fit}
+\end{figure}
+
+\begin{keyfinding}[Key finding]
+\TBD{One sentence a judge should remember, with a number. Name the mechanism if you discovered one.}
+\end{keyfinding}
+
+\subsection{Validation}
+\TBD{Hold-out / cross-validation / physical consistency check, with numbers (Table~\ref{tab:task1_metrics}).}
+\begin{table}[htbp]
+  \centering\small
+  \caption{Hold-out performance of the candidate models (best in bold).}
+  \label{tab:task1_metrics}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \tabhead \textbf{Model} & \textbf{RMSE} & \textbf{MAE} & $\bm{R^2}$ \\
+    \midrule
+    Baseline & 4.21 & 3.30 & 0.61 \\
+    Variant A & 3.10 & 2.41 & 0.79 \\
+    \hlrow Ours & \textbf{2.05} & \textbf{1.62} & \textbf{0.88} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

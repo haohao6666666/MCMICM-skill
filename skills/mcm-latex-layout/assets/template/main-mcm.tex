@@ -1,0 +1,41 @@
+%!TEX program = xelatex
+% MCM/ICM paper skeleton in the O-award layout. Compile: latexmk -xelatex main-mcm.tex
+\documentclass{mcmthesis}
+\mcmsetup{CTeX = false, tcn = {0000000}, problem = {C},
+          sheet = true, titleinsheet = true, keywordsinsheet = true,
+          titlepage = false, abstract = false}
+\usepackage[palette=steel]{o-style}
+% !! The 2026 demo class hard-codes the year: check it equals the contest year.
+\renewcommand{\headset}{{2027}\\MCM/ICM\\Summary Sheet}
+
+\title{Main Title: An Informative Subtitle That Names the Approach}
+
+\begin{document}
+\begin{abstract}
+\input{sections/00-summary}
+\begin{keywords}
+Keyword one; Keyword two; Keyword three; Keyword four
+\end{keywords}
+\end{abstract}
+\maketitle
+
+\tableofcontents
+\newpage
+
+\input{sections/01-introduction}
+\input{sections/02-assumptions}
+\input{sections/03-data}
+\input{sections/04-task1}
+\input{sections/05-task2}
+\input{sections/06-task3}
+\input{sections/07-sensitivity}
+\input{sections/08-evaluation}
+\input{sections/09-conclusion}
+\input{sections/10-memo}
+\input{sections/refs}
+
+\begin{appendices}
+\input{sections/appendix-code}
+\end{appendices}
+\input{sections/ai-report}
+\end{document}

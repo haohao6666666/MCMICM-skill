@@ -1,0 +1,40 @@
+%!TEX program = xelatex
+% APMCM paper skeleton (official apmcmthesis class + O-award overlay).
+% Compile: latexmk -xelatex main-apmcm.tex
+% Rules (2026 spec): page 1 = summary, page 2 = contents, body <= 25 pages, appendix unlimited,
+% header = team number + page only, English only (no Chinese characters anywhere, incl. figures).
+\documentclass{apmcmthesis}
+\usepackage[palette=steel, apmcmheadings=true, linespread=1.15]{o-style}
+
+\tihao{B}                         % problem chosen
+\baominghao{apmcm26xxxxxx}        % team number (exactly as registered)
+
+\begin{document}
+\pagestyle{frontmatterstyle}
+\begin{abstract}
+\begin{center}\Large\bfseries Main Title: An Informative Subtitle That Names the Approach\end{center}
+\input{sections/00-summary}
+\keywords{Keyword one\quad Keyword two\quad Keyword three\quad Keyword four}
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+\pagestyle{mainmatterstyle}
+\setcounter{page}{1}
+
+\input{sections/01-introduction}
+\input{sections/02-assumptions}
+\input{sections/03-data}
+\input{sections/04-task1}
+\input{sections/05-task2}
+\input{sections/06-task3}
+\input{sections/07-sensitivity}
+\input{sections/08-evaluation}
+\input{sections/09-conclusion}
+\input{sections/refs}
+
+\begin{appendices}
+\input{sections/appendix-code}
+\end{appendices}
+\end{document}

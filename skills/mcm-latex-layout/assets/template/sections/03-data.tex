@@ -1,0 +1,17 @@
+\section{Data Preprocessing}
+\TBD{One paragraph: what the raw data look like and the three problems found (with counts).} \Cref{tab:preprocess} summarises the treatment of each issue.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Summary of the preprocessing steps.}
+  \label{tab:preprocess}
+  \begin{tabular}{@{}lll r@{}}
+    \toprule
+    \tabhead \textbf{Step} & \textbf{Issue} & \textbf{Treatment} & \textbf{Records} \\
+    \midrule
+    1 & \TBD{missing values} & \TBD{interpolation} & \TBD{1{,}204} \\
+    2 & \TBD{outliers} & \TBD{3$\sigma$ / Hampel filter} & \TBD{87} \\
+    3 & \TBD{time misalignment} & \TBD{cross-correlation lag} & \TBD{12 stations} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
